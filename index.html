@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dr Namani | Dental Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#306576",
+                "bleu-ciel": "#78DCE3",
+                "error-container": "#ffdad6",
+                "tertiary": "#2b3132",
+                "gris-froid": "#C8D4DA",
+                "primary-fixed": "#b6ebfe",
+                "surface-container-high": "#dbeaf6",
+                "surface-container": "#e1f0fc",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#424849",
+                "background": "#f5faff",
+                "outline-variant": "#c0c8cb",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#00504f",
+                "surface-container-highest": "#d5e5f0",
+                "inverse-on-surface": "#e4f3ff",
+                "surface-bright": "#f5faff",
+                "surface-variant": "#d5e5f0",
+                "success": "#22C55E",
+                "inverse-surface": "#24323b",
+                "disabled": "#E5E7EB",
+                "on-tertiary-fixed": "#171c1e",
+                "outline": "#70787c",
+                "on-secondary-fixed": "#002020",
+                "on-secondary-container": "#007070",
+                "surface-dim": "#cddce8",
+                "on-tertiary-container": "#afb5b7",
+                "on-primary-fixed": "#001f28",
+                "argent": "#E5E8EB",
+                "tertiary-container": "#414749",
+                "surface-container-low": "#e9f5ff",
+                "bleu-glacier": "#A9E7E7",
+                "on-secondary": "#ffffff",
+                "secondary-fixed": "#70f7f5",
+                "secondary-fixed-dim": "#4fdad9",
+                "secondary-container": "#70f7f5",
+                "primary-container": "#0f4c5c",
+                "on-error-container": "#93000a",
+                "secondary": "#006a69",
+                "tertiary-fixed": "#dee3e5",
+                "on-background": "#0f1d26",
+                "primary-fixed-dim": "#9acee1",
+                "on-surface-variant": "#40484b",
+                "on-primary-container": "#87bbce",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed-variant": "#114d5d",
+                "error": "#FF5B7D",
+                "surface": "#f5faff",
+                "tertiary-fixed-dim": "#c2c7c9",
+                "on-surface": "#0f1d26",
+                "primary": "#003441",
+                "on-tertiary": "#ffffff",
+                "menthe-claire": "#DFF8F8",
+                "warning": "#FFB020",
+                "inverse-primary": "#9acee1"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "32px",
+                "gutter": "16px",
+                "xs": "4px",
+                "lg": "24px",
+                "margin": "24px",
+                "md": "16px",
+                "sm": "8px"
+            },
+            "fontFamily": {
+                "headline-md": ["Libre Caslon Text"],
+                "body-md": ["Manrope"],
+                "headline-lg": ["Libre Caslon Text"],
+                "label-md": ["Manrope"],
+                "headline-sm": ["Manrope"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f5faff; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 212, 218, 0.4);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #003441 0%, #006a69 100%);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #006a69 0%, #78DCE3 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            box-shadow: 0 0 15px rgba(120, 220, 227, 0.3);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar (Authority: JSON & Context) -->
+<aside class="docked left-0 h-screen w-64 bg-primary dark:bg-primary border-r border-outline-variant flex flex-col h-full py-lg px-md fixed z-50">
+<div class="mb-xl flex items-center gap-md px-sm">
+<span class="material-symbols-outlined text-bleu-ciel text-3xl">dentistry</span>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-white leading-tight">Dr Namani</h1>
+<p class="text-gris-froid font-label-md text-xs">Dental Surgeon</p>
+</div>
+</div>
+<nav class="flex-1 space-y-sm">
+<!-- Active Tab determined by Context: Dashboard maps to Appointments/Home -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-bleu-ciel font-bold border-r-4 border-bleu-ciel bg-primary-container/10 active-pill transition-all transform scale-95" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-gris-froid font-medium hover:bg-primary-container/20 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Patients</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-gris-froid font-medium hover:bg-primary-container/20 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Medical Records</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-gris-froid font-medium hover:bg-primary-container/20 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-gris-froid font-medium hover:bg-primary-container/20 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full accent-gradient text-white font-bold py-md px-md rounded-xl flex items-center justify-center gap-sm hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined">add</span>
+<span class="text-label-md">New Appointment</span>
+</button>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<main class="flex-1 ml-64 min-h-screen bg-background relative">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-xl h-16 sticky top-0 z-40 bg-surface/80 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container border-none rounded-full pl-xl py-xs focus:ring-2 focus:ring-bleu-ciel transition-all text-body-md" placeholder="Rechercher un patient, dossier ou rendez-vous..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md">
+<button class="p-xs text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">Dr Namani</p>
+<p class="text-[10px] text-outline uppercase tracking-widest">En ligne</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-bleu-ciel object-cover" data-alt="A professional studio portrait of Dr. Namani, a middle-aged dental surgeon with a kind and reassuring expression. He is wearing a crisp white medical coat in a bright, modern clinic with soft blue and turquoise accents in the background. The lighting is high-key and serene, emphasizing hygiene and professional excellence in a corporate medical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwcxQyw1Pjz1YiNwuHJeAalYnXIWLgpnXvwkQWE0OIc--QF6CHQN8Vu0udwG42SSCdtH6YAVzpJgCgh4lvasuHxVLL5mdwvjPDfkJH2LU62pum1wKQEjNad4IW2hOOafdfzcqV_7iNs-KhgcxXbrXeaOIEz0Sca2OVUgi9-jEXr0FOMyz3PaunfNTrxdPqqPP9YYzQxgsnRGbToidzNXUDrnc63gn_9x4DcX-tq7X-_pOW5hWW7s9J3Q"/>
+</div>
+</div>
+</header>
+<div class="p-xl space-y-xl">
+<!-- Welcome Banner -->
+<section class="relative overflow-hidden rounded-[2rem] h-48 flex items-center px-xl shadow-2xl shadow-primary/10">
+
+<div class="absolute inset-0 primary-gradient opacity-80 mix-blend-multiply"></div>
+<div class="relative z-10 space-y-sm">
+<h2 class="text-headline-lg font-headline-lg text-white">Bonjour, Dr Namani</h2>
+<p class="text-bleu-ciel font-body-md max-w-md">Vous avez 12 rendez-vous aujourd'hui. Votre première consultation commence à 09h00.</p>
+</div>
+<div class="absolute right-xl top-1/2 -translate-y-1/2 hidden lg:block opacity-20">
+<span class="material-symbols-outlined text-[120px] text-white">dentistry</span>
+</div>
+</section>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl">
+<!-- Stat 1 -->
+<div class="glass-card p-lg rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-bleu-glacier/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<p class="text-outline text-xs font-label-md uppercase tracking-wider">Rendez-vous</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">12 <span class="text-xs text-success font-normal">En cours</span></h3>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass-card p-lg rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<p class="text-outline text-xs font-label-md uppercase tracking-wider">Nouveaux Patients</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">4 <span class="text-xs text-success font-normal">+20%</span></h3>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass-card p-lg rounded-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-menthe-claire flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">euro</span>
+</div>
+<div>
+<p class="text-outline text-xs font-label-md uppercase tracking-wider">Chiffre d'affaires</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">1,450 €</h3>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="glass-card p-lg rounded-xl flex items-center gap-md border-l-4 border-error">
+<div class="w-12 h-12 rounded-lg bg-error-container/50 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">emergency</span>
+</div>
+<div>
+<p class="text-outline text-xs font-label-md uppercase tracking-wider">Urgences</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">2 <span class="text-xs text-error font-normal">Action requise</span></h3>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Today's Schedule (Large Column) -->
+<div class="lg:col-span-2 space-y-lg">
+<div class="flex justify-between items-end">
+<h4 class="text-headline-md font-headline-md text-primary">Planning du jour</h4>
+<a class="text-secondary font-label-md hover:underline" href="#">Voir calendrier complet</a>
+</div>
+<div class="glass-card rounded-[1.5rem] overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container text-outline">
+<tr>
+<th class="px-lg py-md font-label-md text-xs uppercase tracking-widest">Heure</th>
+<th class="px-lg py-md font-label-md text-xs uppercase tracking-widest">Patient</th>
+<th class="px-lg py-md font-label-md text-xs uppercase tracking-widest">Traitement</th>
+<th class="px-lg py-md font-label-md text-xs uppercase tracking-widest">Status</th>
+<th class="px-lg py-md"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-bleu-glacier/10 transition-colors">
+<td class="px-lg py-lg">
+<p class="text-primary font-bold">09:00</p>
+<p class="text-xs text-outline">45 min</p>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-gris-froid/30 flex items-center justify-center text-primary font-bold text-xs">JD</div>
+<p class="font-body-md font-semibold text-primary">Jean Dupont</p>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg text-xs font-label-md text-on-surface-variant">Détartrage</span>
+</td>
+<td class="px-lg py-lg">
+<span class="flex items-center gap-xs text-xs text-success font-bold">
+<span class="w-2 h-2 rounded-full bg-success"></span> Arrivé
+                                        </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-bleu-glacier/10 transition-colors">
+<td class="px-lg py-lg">
+<p class="text-primary font-bold">10:15</p>
+<p class="text-xs text-outline">60 min</p>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-bleu-ciel/20 flex items-center justify-center text-secondary font-bold text-xs">ML</div>
+<p class="font-body-md font-semibold text-primary">Marie Laurent</p>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg text-xs font-label-md text-on-surface-variant">Extraction</span>
+</td>
+<td class="px-lg py-lg">
+<span class="flex items-center gap-xs text-xs text-warning font-bold">
+<span class="w-2 h-2 rounded-full bg-warning animate-pulse"></span> En attente
+                                        </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-bleu-glacier/10 transition-colors">
+<td class="px-lg py-lg">
+<p class="text-primary font-bold">11:30</p>
+<p class="text-xs text-outline">30 min</p>
+</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-gris-froid/30 flex items-center justify-center text-primary font-bold text-xs">PT</div>
+<p class="font-body-md font-semibold text-primary">Paul Terrier</p>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="px-sm py-xs bg-surface-container rounded-lg text-xs font-label-md text-on-surface-variant">Consultation</span>
+</td>
+<td class="px-lg py-lg">
+<span class="flex items-center gap-xs text-xs text-outline font-bold">
+<span class="w-2 h-2 rounded-full bg-outline"></span> À venir
+                                        </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-container-low text-center">
+<button class="text-secondary font-bold text-sm flex items-center gap-sm mx-auto hover:gap-md transition-all">
+                                Voir tous les rendez-vous <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Activity (Medium Column) -->
+<div class="space-y-lg">
+<h4 class="text-headline-md font-headline-md text-primary">Activité Récente</h4>
+<div class="glass-card rounded-[1.5rem] p-lg flex flex-col gap-lg h-[500px] overflow-y-auto custom-scrollbar">
+<div class="flex gap-md relative">
+<div class="absolute left-4 top-10 bottom-0 w-[2px] bg-outline-variant/30"></div>
+<div class="z-10 w-8 h-8 rounded-full accent-gradient flex items-center justify-center text-white shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<div class="space-y-xs pb-lg">
+<p class="text-sm font-bold text-primary">Nouveau patient enregistré</p>
+<p class="text-xs text-on-surface-variant">Sophie Martin a été ajoutée à la base de données par l'accueil.</p>
+<p class="text-[10px] text-outline font-bold uppercase">Il y a 12 min</p>
+</div>
+</div>
+<div class="flex gap-md relative">
+<div class="absolute left-4 top-10 bottom-0 w-[2px] bg-outline-variant/30"></div>
+<div class="z-10 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="space-y-xs pb-lg">
+<p class="text-sm font-bold text-primary">Dossier médical mis à jour</p>
+<p class="text-xs text-on-surface-variant">Radiographie panoramique ajoutée au dossier de Marc Vasseur.</p>
+<p class="text-[10px] text-outline font-bold uppercase">Il y a 45 min</p>
+</div>
+</div>
+<div class="flex gap-md relative">
+<div class="absolute left-4 top-10 bottom-0 w-[2px] bg-outline-variant/30"></div>
+<div class="z-10 w-8 h-8 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-sm">payments</span>
+</div>
+<div class="space-y-xs pb-lg">
+<p class="text-sm font-bold text-primary">Paiement en attente</p>
+<p class="text-xs text-on-surface-variant">Facture #4412 pour un montant de 120€ nécessite validation.</p>
+<p class="text-[10px] text-outline font-bold uppercase">Il y a 2 heures</p>
+</div>
+</div>
+<div class="flex gap-md relative">
+<div class="z-10 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-sm">edit_calendar</span>
+</div>
+<div class="space-y-xs">
+<p class="text-sm font-bold text-primary">Rendez-vous déplacé</p>
+<p class="text-xs text-on-surface-variant">Le RDV de Thomas Muller a été décalé au 24 Octobre à 14:00.</p>
+<p class="text-[10px] text-outline font-bold uppercase">Il y a 3 heures</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
